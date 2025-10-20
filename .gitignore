@@ -1,0 +1,41 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+terraform-key-*.pem
+terraform_outputs.txt
+
+# Ansible
+*.pyc
+__pycache__/
+.ansible/
+
+# Django
+__pycache__/
+*.pyc
+*.pyo
+db.sqlite3
+.env
+venv/
+*.sqlite3
+
+# Docker
+.dockerignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# AWS
+.aws/credentials
+.aws/config
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
