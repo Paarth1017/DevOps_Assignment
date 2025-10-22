@@ -1,0 +1,26 @@
+from django.core.management.base import BaseCommand
+from django.contrib.auth.hashers import make_password
+from login.models import CustomUser
+
+
+class Command(BaseCommand):
+    help = 'Setup test user for demonstration'
+
+    def handle(self, *args, **options):
+        username = 'ITA771'
+        password = '2022PE0000'
+        
+        # Delete existing user if it exists
+        CustomUser.objects.filter(username=username).delete()
+        
+        # Create new user
+        user = CustomUser.objects.create(
+            username=username,
+            password=make_password(password)
+        )
+        
+        self.stdout.write(
+            self.style.SUCCESS(
+                f'Successfully created test user: {username}'
+            )
+        )
