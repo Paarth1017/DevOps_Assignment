@@ -1,0 +1,28 @@
+name: Deploy to Swarm
+
+on:
+  push:
+    branches: [ ITA771 ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Deploy to Swarm Manager
+      env:
+        SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        MANAGER_IP: ${{ secrets.MANAGER_IP }}
+      run: |
+        mkdir -p ~/.ssh
+        echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+        chmod 600 ~/.ssh/id_rsa
+        ssh-keyscan -H $MANAGER_IP >> ~/.ssh/known_hosts
+        
+        # Copy docker-compose to manager
+        scp -r docker-compose.yml ubuntu@$MANAGER_IP:/tmp/
+        
+        # Deploy stack
+        ssh ubuntu@$MANAGER_IP "cd /tmp && docker stack deploy -c docker-compose.yml myapp"

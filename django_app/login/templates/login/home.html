@@ -1,0 +1,8 @@
+{% extends "login/base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1>Hello {{ username }} How are you</h1>
+<div style="text-align: center; margin-top: 30px;">
+    <a href="{% url 'logout' %}" style="background: #dc3545; padding: 10px 20px; color: white; text-decoration: none; border-radius: 4px; display: inline-block;">Logout</a>
+</div>
+{% endblock %}
