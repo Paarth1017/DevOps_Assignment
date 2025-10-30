@@ -1,4 +1,4 @@
-# Deployment Guide - ITA771
+# Deployment Guide - ITB744
 
 ## Prerequisites
 
@@ -25,7 +25,7 @@ cat ~/.ssh/id_rsa.pub
 ```bash
 git clone https://github.com/YOUR_USERNAME/DevOps_Assignment.git
 cd DevOps_Assignment
-git checkout ITA771
+git checkout ITB744
 ```
 
 ## Step 4: Run Bootstrap
@@ -48,7 +48,7 @@ chmod +x bootstrap.sh
 ## Step 5: Verify Deployment
 ```bash
 # SSH to manager
-ssh -i terraform/terraform-key-ITA771.pem ubuntu@MANAGER_IP
+ssh -i terraform/terraform-key-ITB744.pem ubuntu@MANAGER_IP
 
 # Check services
 docker service ls
@@ -64,9 +64,9 @@ docker exec -it $(docker ps -q -f label=service=myapp_db) \
 
 Open browser: http://MANAGER_IP:8000
 
-- Register: Enter username (ITA771) and password (2022PE0000)
+- Register: Enter username (ITB744) and password (REPLACE_WITH_RISHI_PASSWORD)
 - Login: Use registered credentials
-- Home: Should see "Hello ITA771 How are you"
+- Home: Should see "Hello ITB744 How are you"
 
 ## Cleanup
 

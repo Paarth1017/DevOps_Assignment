@@ -10,7 +10,7 @@ variable "instance_type" {
 
 variable "your_roll_no" {
   description = "Your roll number"
-  default     = "ITA771"
+  default     = "ITB744"
 }
 
 variable "environment" {

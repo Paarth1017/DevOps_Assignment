@@ -29,14 +29,14 @@ class TestDjangoLoginApp(unittest.TestCase):
         cls.driver.quit()
 
     def test_01_register_user(self):
-        """Test user registration with a different user (not ITA771)"""
+        """Test user registration with a different user (not ITB744)"""
         self.driver.get(f"{self.app_url}/register/")
 
         username_field = self.driver.find_element(By.NAME, 'username')
         password_field = self.driver.find_element(By.NAME, 'password')
         confirm_password_field = self.driver.find_element(By.NAME, 'confirm_password')
 
-        # Register a test user (NOT ITA771 - that's for your faculty)
+        # Register a test user (NOT ITB744 - that's for your faculty)
         username_field.send_keys('TestUser001')
         password_field.send_keys('TestPass123')
         confirm_password_field.send_keys('TestPass123')
@@ -49,15 +49,15 @@ class TestDjangoLoginApp(unittest.TestCase):
         self.assertIn('login', self.driver.current_url)
 
     def test_02_login_user(self):
-        """Test login with ITA771 (the user your faculty will create)"""
+        """Test login with ITB744 (the user your faculty will create)"""
         self.driver.get(f"{self.app_url}/login/")
 
         username_field = self.driver.find_element(By.NAME, 'username')
         password_field = self.driver.find_element(By.NAME, 'password')
 
-        # Login with ITA771 - the credentials your faculty will use
-        username_field.send_keys('ITA771')
-        password_field.send_keys('2022PE0000')
+        # Login with ITB744 - the credentials your faculty will use
+        username_field.send_keys('ITB744')
+        password_field.send_keys('REPLACE_WITH_RISHI_PASSWORD')
 
         submit_btn = self.driver.find_element(By.TAG_NAME, 'button')
         submit_btn.click()

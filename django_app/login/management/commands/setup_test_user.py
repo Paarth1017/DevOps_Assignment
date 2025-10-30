@@ -7,8 +7,8 @@ class Command(BaseCommand):
     help = 'Setup test user for demonstration'
 
     def handle(self, *args, **options):
-        username = 'ITA771'
-        password = '2022PE0000'
+        username = 'ITB744'
+        password = 'REPLACE_WITH_RISHI_PASSWORD'
         
         # Delete existing user if it exists
         CustomUser.objects.filter(username=username).delete()
